@@ -1,0 +1,21 @@
+# Supabase config — إعدادات محلية فقط (لأمر supabase CLI)
+# project_id هنا اسم تعريفي، وليس سراً. غيّريه لاسم مشروعك إن أردتِ.
+project_id = "rafiqi"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = false

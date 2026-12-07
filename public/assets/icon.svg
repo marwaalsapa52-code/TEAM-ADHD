@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="رفيقي — قلب وروبوت">
+  <rect width="128" height="128" rx="28" fill="#5b3a8e"/>
+  <rect x="34" y="26" width="60" height="44" rx="14" fill="#e2e8f0"/>
+  <circle cx="54" cy="46" r="7" fill="#3d2364"/><circle cx="74" cy="46" r="7" fill="#3d2364"/>
+  <circle cx="56" cy="44" r="2.5" fill="#fff"/><circle cx="76" cy="44" r="2.5" fill="#fff"/>
+  <path d="M64 70 V60" stroke="#94a3b8" stroke-width="4"/><circle cx="64" cy="56" r="5" fill="#ff5a8a"/>
+  <path d="M64 108 C44 94 40 76 52 70 C59 67 64 73 64 78 C64 73 69 67 76 70 C88 76 84 94 64 108Z" fill="#ff5a8a" stroke="#fff" stroke-width="3"/>
+</svg>

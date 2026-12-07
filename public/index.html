@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رفيقي — رفيقك الذكي لتنظيم يومك</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-adult">
+<button class="sidebar-toggle" id="sidebar-toggle" aria-label="إظهار/إخفاء القائمة">☰ القائمة</button>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><img src="assets/icon.svg" alt="رفيقي"><div><b>رفيقي</b><small>رفيقك خطوة بخطوة 🌿</small></div></div>
+    <!-- v8 — أول عنصر «الصفحة الرئيسية»، ولا عنصر محادثة في القائمة الجانبية نهائيًا -->
+    <button class="nav-btn" data-view="home">🏠 الصفحة الرئيسية</button>
+    <button class="nav-btn" data-open-braindump>🧠 فضفضة دماغك</button>
+    <button class="nav-btn" data-section="sec-tasks">✅ مهامي</button>
+    <button class="nav-btn" data-section="sec-focus">🎯 تركيزي</button>
+    <button class="nav-btn" data-section="sec-feelings">💗 مشاعري</button>
+    <button class="nav-btn" data-section="sec-life">🌿 حياتي</button>
+    <button class="nav-btn" data-section="sec-progress">📈 تقدّمي</button>
+    <button class="nav-btn" data-section="database-box">🗄️ قاعدة البيانات <span class="pill" style="margin-inline-start:auto">للباحثة</span></button>
+    <button class="nav-btn" data-view="notifications">🔔 الإشعارات <span class="badge" id="side-bell" style="display:none">0</span></button>
+    <button class="nav-btn" data-section="support-box">🤝 الدعم</button>
+    <button class="nav-btn" data-view="premium">⭐ بريميوم</button>
+    <button class="nav-btn" data-view="info">ℹ️ معلومات</button>
+    <button class="encourage" id="encourage-btn">💗 أنت أقوى مما تظن</button>
+    <button class="btn ghost" id="sidebar-hide" style="margin-top:10px">إخفاء القائمة ◀</button>
+    <div class="side-foot">رفيقي أداة دعم وتنظيم، وليس تشخيصًا ولا علاجًا طبيًا.<br>بياناتك محفوظة على جهازك فقط.</div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <h1>أهلًا بيكي في رفيقي 🌸</h1>
+      <input class="search" id="search-input" type="text" placeholder="ابحثي في مهامك…">
+      <button class="bell" id="voice-nav-btn" title="بحث بالصوت">🎤 بحث بالصوت</button>
+      <button class="bell" id="read-page-btn" title="اسمع الصفحة">🔊 اسمع الصفحة</button>
+      <button class="bell" id="bell-btn">🔔 <span class="badge" id="bell-count" style="display:none">0</span></button>
+    </div>
+
+    <!-- الرئيسية -->
+    <section class="view active" id="view-home">
+      <div class="hero">
+        <img src="assets/dashboard.webp" alt="لوحة تحكم رفيقي بالنبيتي والأخضر">
+        <div>
+          <h2>أهلاً بك في لوحة التحكم<span id="hero-name"></span> 🌿</h2>
+          <p>خطوة واحدة صغيرة في كل مرة — من غير لوم، ومن غير استعجال. أنا معاك.</p>
+          <div class="chips"><span class="chip" id="hero-energy">طاقتي: 3 / 5</span><span class="chip" id="hero-today">مهام اليوم: 0</span></div>
+          <!-- v8 — أزرار البانر (من غير زر «مهامي»): اتكلم مع رفيقي، فيلم قصير، خطوة بخطوة، تركيز عميق، اسمع الصفحة، زر الهدوء، فضفضة دماغك -->
+          <div class="row" style="margin-top:12px">
+            <button class="btn green" id="step-mode-btn">🧭 خطوة بخطوة — حاجة واحدة بس</button>
+            <button class="btn" id="talk-btn">💬 اتكلم مع رفيقي</button>
+            <button class="btn" id="film-btn">🎬 شرح سريع — فيلم قصير</button>
+            <button class="btn green" data-open-braindump>🧠 فضفضة دماغك</button>
+            <button class="btn" id="deep-focus-hero">🎯 تركيز عميق</button>
+            <button class="btn" id="read-page-hero">🔊 اسمع الصفحة</button>
+            <button class="btn rose" id="calm-hero">🆘 زر الهدوء SOS</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>مين بيستخدم رفيقي النهاردة؟</h3>
+        <div class="age-cards">
+          <button class="age-card child" data-band="child"><div class="ic">👦</div><b>طفل</b><span>6-12 سنة</span></button>
+          <button class="age-card teen" data-band="teen"><div class="ic">👧</div><b>مراهق</b><span>13-17 سنة</span></button>
+          <button class="age-card adult" data-band="adult"><div class="ic">🧑</div><b>بالغ</b><span>18+ سنة</span></button>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <input type="text" id="profile-name" placeholder="اسمك" style="max-width:240px">
+          <button class="btn" id="save-profile">حفظ اسمي</button>
+        </div>
+        <p class="muted">البطاقات تعرض الاسم والسن فقط — المميزات تعمل بهدوء في الخلفية.</p>
+      </div>
+
+      <!-- الصفحة الرئيسية — عمود واحد عمودي: كل حاجة تحت بعض بالترتيب، مفيش عمودين -->
+      <div class="home-col">
+        <div class="card">
+          <h3>حالتي الآن 💛</h3>
+          <!-- v6 — فكرة واحدة في كل لوحة: خطوات متتابعة — طاقة، ثم إحساس، ثم خطوتك الجاية -->
+          <div id="now-step-energy">
+            <p class="step-num">خطوة 1 من 3 — طاقتك</p>
+            <label>طاقتي (1-5): <span id="energy-val">3 / 5</span></label>
+            <input type="range" id="energy-range" min="1" max="5" step="1" value="3">
+            <p class="muted">لو الطاقة 1 من 5، رفيقي مش هيقترح مهام جديدة — الراحة أولًا.</p>
+            <p class="muted">حرّك المؤشر، وستظهر الخطوة التالية وحدها. 👇</p>
+          </div>
+          <div id="now-step-feel" style="display:none">
+            <p class="step-num">خطوة 2 من 3 — إحساسك</p>
+            <label>حاسس بإيه دلوقتي؟ دوس على إحساسك ورفيقي هيودّيك للمكان الصح على طول 💛</label>
+            <div class="mood-btns">
+              <button data-mood="happy">😊 سعيد</button><button data-mood="calm">😌 هادئ</button>
+              <button data-mood="tense">😟 متوتر</button><button data-mood="distracted">😵‍💫 مشتت</button>
+              <button data-mood="tired">😴 مرهق</button><button data-mood="energetic">⚡ نشيط</button>
+              <button data-mood="sad">💙 محبط / حزين</button>
+            </div>
+            <label>أو قولي إحساسك بكلامك (كتابة أو صوت)</label>
+            <div class="row"><input type="text" id="feel-text" placeholder="مثال: حاسس إني متوتر ومش عارف أبدأ" style="flex:1"><button class="btn green" id="feel-go">ودّيني للمكان الصح ▶</button></div>
+          </div>
+          <div id="now-step-next" style="display:none">
+            <p class="step-num">خطوة 3 من 3 — خطوتك الجاية</p>
+            <p id="now-summary-text" style="line-height:1.9"></p>
+            <button class="btn small ghost" id="now-edit">✏️ تعديل طاقتي وإحساسي</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>مش عارف أبدأ؟ 🧭</h3>
+          <p class="muted">مش عارف منين تبدأ؟ أو يومك اتلخبط؟ دوس زر واحد ورفيقي يمشي معاك خطوة بخطوة — خطوة واحدة صغيرة في كل مرة.</p>
+          <div class="row">
+            <button class="btn rose" id="start-flow-btn">مش عارف أبدأ؟ نبدأ مع بعض</button>
+            <button class="btn" id="rescue-btn">🛟 أنقذ يومي</button>
+            <button class="btn" id="quick-dump-btn">🧠 تفريغ سريع</button>
+            <button class="btn rose" id="interrupt-btn">✋ قاطعني شيء</button>
+          </div>
+          <div id="start-flow" style="display:none;margin-top:10px"></div>
+          <div id="quick-help-panel" style="display:none;margin-top:10px"></div>
+        </div>
+        <div class="card" id="help-now-card">
+          <h3>ساعدني دلوقتي 🆘</h3>
+          <!-- v8 — 4 مواقف بس في الأول، والـ 4 الباقيين ورا زر «عرض المزيد» -->
+          <div class="sit-btns">
+            <button data-text="دماغي مشوشة">دماغي مشوشة</button><button data-text="الوقت بيضيع">الوقت بيضيع</button>
+            <button data-text="مش عارف أبدأ">مش عارف أبدأ</button><button data-text="طاقتي قليلة">طاقتي قليلة</button>
+          </div>
+          <div class="sit-btns" id="sit-more" style="display:none;margin-top:8px">
+            <button data-text="نسيت حاجة">نسيت حاجة</button><button data-text="يومي اتلخبط">يومي اتلخبط</button>
+            <button data-text="مش قادر أذاكر">مش قادر أذاكر</button><button data-text="فقدت تركيزي">فقدت تركيزي</button>
+          </div>
+          <button class="btn ghost" id="sit-more-btn" style="width:100%;margin-top:10px">عرض المزيد ▾</button>
+          <div class="row" style="margin-top:10px">
+            <button class="btn green" id="calm-btn">🌿 طوارئ الهدوء</button>
+            <button class="btn ghost" id="deep-focus-btn">🎯 تركيز عميق</button>
+          </div>
+        </div>
+
+        <!-- v8 — «المحادثة مع رفيقي» مخفية تمامًا في البداية: لا تظهر أبدًا قبل
+             «ساعدني دلوقتي»، ولا مكررة — تظهر مرة واحدة بس لما تختار واحدة من
+             الطرق الأربع: «مش عارف أبدأ» / «أنقذ يومي» / «تفريغ سريع» / «قاطعني شيء»،
+             أو تبعت رسالة من بطاقات المواقف. -->
+        <div class="card" id="home-chat-card" style="display:none">
+          <h3>💬 تحدث مع رفيقي</h3>
+          <div class="chat" id="chat-box"></div>
+          <div class="row" style="margin-top:10px">
+            <input type="text" id="chat-input" placeholder="اكتبي رسالتك… مثلًا: مش عارف أبدأ" style="flex:1">
+            <button class="btn" id="chat-send">إرسال</button>
+            <button class="btn green" id="chat-full-btn">⛶ شاشة كاملة</button>
+          </div>
+          <p class="muted">رفيقي يعمل بقواعد مدمجة — لا يحتاج إنترنت ولا مفاتيح. ردوده لا تتكرر: يستخدم إجابتك الأخيرة ويتقدم خطوة. لو كتبتِ كلامًا يدل على خطر حقيقي على نفسك، سيوقف التخطيط فورًا ويوجهك لشخص بالغ موثوق.</p>
+        </div>
+
+        <!-- v8 — الأقسام الخمسة مفتوحة: ظاهرة بمحتوياتها الكاملة ومترصصة ورا بعض
+             بالطول في عمود واحد، من غير عناوين أقسام، وكل قسم مفصول بفاصل واضح -->
+        <div class="section-sep" aria-hidden="true"><span>🌿</span></div>
+
+        <!-- قسم 1: مهامي -->
+        <div class="home-section" id="sec-tasks">
+          <div class="card">
+            <h3>مهامي ✅</h3>
+            <p>مهام اليوم: <b id="today-count">0</b> • أنجزت اليوم: <b id="done-count">0</b> • فات موعدها: <b id="overdue-count">0</b></p>
+            <p id="pri-groups" class="muted"></p>
+            <h3>المهمة القادمة ⏰</h3>
+            <p id="next-task">—</p>
+            <button class="btn" id="next-start">ابدأها الآن ▶</button>
+            <div class="row" style="margin-top:12px">
+              <button class="btn green" id="open-full-tasks">📋 افتح قائمة مهامي كاملة</button>
+            </div>
+            <div id="full-tasks-box" style="display:none;margin-top:12px">
+              <div class="row">
+                <button class="btn small ghost" data-filter="all">الكل</button>
+                <button class="btn small ghost" data-filter="today">اليوم</button>
+                <button class="btn small ghost" data-filter="overdue">فات موعدها</button>
+                <button class="btn small ghost" data-filter="very">مهمة جدًا</button>
+              </div>
+              <div id="task-list"></div>
+            </div>
+          </div>
+          <div class="grid">
+            <div class="card">
+              <h3>➕ إضافة مهمة يدويًا</h3>
+              <form id="add-task-form">
+                <label>عنوان المهمة</label><input type="text" id="nt-title" required>
+                <label>الأولوية</label><select id="nt-priority"><option value="high">عاجلة</option><option value="medium" selected>مهمة</option><option value="low">يمكن تأجيلها</option></select>
+                <label>الموعد</label><input type="datetime-local" id="nt-due">
+                <label>الوقت المتوقع (دقيقة)</label><input type="number" id="nt-min" min="1" value="15">
+                <button class="btn" type="submit" style="margin-top:10px">أضيفي المهمة</button>
+              </form>
+            </div>
+            <div class="card">
+              <h3>✨ دع رفيقي يقترح المهام (ذكي)</h3>
+              <label>احكي لي يومك بكلماتك</label>
+              <textarea id="smart-day" placeholder="مثال: عندي محاضرة بكرة، ولازم أراجع الفصل الثالث وأجهز البحث وأشتري شاحن"></textarea>
+              <button class="btn" id="suggest-btn" style="margin-top:8px">نظّم يومي مع رفيقي</button>
+              <div id="suggest-review" style="display:none;margin-top:10px"></div>
+            </div>
+            <div class="card">
+              <h3>🎤 إضافة بالصوت</h3>
+              <p class="muted">الصوت يتحول لنص تراجعه أولًا قبل أي إضافة (Web Speech API — يعتمد على المتصفح).</p>
+              <button class="btn" id="voice-btn">ابدأ التسجيل الصوتي 🎤</button>
+              <p id="voice-result" class="muted"></p>
+              <textarea id="voice-text" placeholder="النص الصوتي يظهر هنا للمراجعة…"></textarea>
+              <button class="btn" id="voice-add-btn" style="margin-top:8px">أضيفي المهمة بعد المراجعة</button>
+            </div>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3>📅 التقويم — عرض أسبوعي ويومي</h3>
+            <div class="row"><button class="btn small" id="cal-week">أسبوع</button><button class="btn small ghost" id="cal-day">يوم</button></div>
+            <div id="calendar-box"></div>
+            <h3 style="margin-top:14px">➕ إضافة موعد مهم</h3>
+            <form id="add-appt-form">
+              <label>عنوان الموعد</label><input type="text" id="ap-title" required>
+              <label>التاريخ والوقت</label><input type="datetime-local" id="ap-at" required>
+              <label><input type="checkbox" id="ap-imp" checked> موعد مهم (تذكير قبل 10 و 5 دقائق)</label>
+              <button class="btn" type="submit" style="margin-top:8px">أضف الموعد</button>
+            </form>
+            <p class="muted">الموعد يصبح مهمة في جدولك تلقائيًا. التواريخ تُعرض بتوقيت القاهرة (Africa/Cairo).</p>
+          </div>
+        </div>
+
+        <div class="section-sep" aria-hidden="true"><span>🌿</span></div>
+
+        <!-- قسم 2: تركيزي -->
+        <div class="home-section" id="sec-focus">
+          <div class="card">
+            <h3>جلسة تركيز ⏱</h3>
+            <div class="focus-ring-wrap">
+              <svg class="focus-ring" width="120" height="120" viewBox="0 0 120 120">
+                <circle class="bg" cx="60" cy="60" r="45" fill="none" stroke-width="10"/>
+                <circle class="fg" id="focus-ring-fg" cx="60" cy="60" r="45" fill="none" stroke-width="10" stroke-dasharray="283" stroke-dashoffset="0"/>
+              </svg>
+            </div>
+            <div class="timer" id="focus-clock">25:00</div>
+            <p class="muted" id="focus-state" style="text-align:center">جاهز؟</p>
+            <label>مدة الجلسة (1-120 دقيقة)</label>
+            <input type="number" id="focus-min" min="1" max="120" value="25">
+            <div class="row" style="margin-top:8px">
+              <button class="btn" id="focus-start">ابدأ التركيز ▶</button>
+              <button class="btn green" id="focus-pomo">بومودورو 15 / 5 🍅</button>
+              <button class="btn ghost" id="focus-break">استراحة 5 دقائق ☕</button>
+              <button class="btn ghost" id="focus-stop">إيقاف</button>
+            </div>
+            <details class="more"><summary>🔊 أصوات هادية للتركيز — عرض المزيد</summary>
+            <div class="row" style="margin-top:8px">
+              <button class="btn small ghost" id="sound-rain">🌧 صوت مطر</button>
+              <button class="btn small ghost" id="sound-noise">〰 ضوضاء بيضاء</button>
+              <button class="btn small ghost" id="sound-off">🔇 إيقاف الصوت</button>
+            </div>
+            </details>
+            <div class="row" id="focus-after" style="display:none;margin-top:10px">
+              <button class="btn" id="focus-again">جلسة تانية 🔁</button>
+              <button class="btn ghost" id="focus-enough">كفاية كده 🌸</button>
+            </div>
+            <div id="saved-place-box" style="margin-top:10px"></div>
+            <button class="btn ghost" id="resume-place">نكمل من هنا ▶</button>
+          </div>
+          <div class="grid">
+            <div class="card">
+              <h3>🛡 حارس السوشيال</h3>
+              <div id="guardian-box"></div>
+              <div id="guardian-flow"></div>
+              <label>حدّي اليومي (دقيقة)</label><input type="number" id="guard-limit-val" min="5" value="60">
+              <button class="btn" id="guard-limit" style="margin-top:6px">حفظ الحد المتفق عليه</button>
+              <label>سجّلي وقت السوشيال اليوم (دقيقة)</label><input type="number" id="guard-min-val" min="0" value="15">
+              <button class="btn ghost" id="guard-add" style="margin-top:6px">سجّل الوقت</button>
+              <label>إيه اللي شتتك؟</label><input type="text" id="guard-what" placeholder="مثال: فيديوهات قصيرة">
+              <button class="btn rose" id="guard-return" style="margin-top:6px">اتشتت في السوشيال – رجّعني ↩</button>
+            </div>
+            <div class="card">
+              <h3>🧠 تفريغ دماغ سريع</h3>
+              <p class="muted">فكرة عشوائية جت في بالك وأنت بتذاكر؟ اكتبها في ثانية وتتحفظ هنا عشان ترجع لها بعدين — من غير ما تقطع تركيزك.</p>
+              <input type="text" id="quick-thought" placeholder="اكتبي الفكرة هنا…">
+              <button class="btn" id="quick-thought-btn" style="margin-top:8px">احفظي الفكرة</button>
+              <div id="quick-thoughts-list" style="margin-top:10px"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-sep" aria-hidden="true"><span>🌿</span></div>
+
+        <!-- قسم 3: مشاعري -->
+        <div class="home-section" id="sec-feelings">
+          <div class="card" style="border:2px solid var(--green)">
+            <h3>🧠 فضفضة دماغك — Brain-to-Action</h3>
+            <p class="muted">دماغك مليانة أفكار ومش عارف ترتبها؟ احكي كل اللي في بالك — كتابة أو صوت — ورفيقي يحوّلها لخريطة منظمة ويختار معاك أول خطوة فعلية. رحلة من 5 شاشات: فضفضة ← تحليل ← خريطة أفكار ← خطوة أولى ← تنفيذ وتركيز.</p>
+            <button class="btn green" data-open-braindump style="padding:12px 24px;font-size:17px">ابدأ فضفضة دماغك ❤️</button>
+          </div>
+          <div class="card">
+            <h3>تفريغ الدماغ 🧠</h3>
+            <textarea id="brain-dump" placeholder="اكتبي كل اللي في بالك هنا… وبعدها ننظمه مع بعض"></textarea>
+            <button class="btn" id="brain-dump-btn" style="margin-top:8px">فرّغ دماغك</button>
+            <h3 style="margin-top:14px">لوحة التقدم 📈</h3>
+            <div class="progress"><i id="progress-fill" style="width:0%"></i></div>
+            <p class="muted" id="progress-text"></p>
+          </div>
+          <div class="card">
+            <h3>ذاكرتي السلوكية 🧩</h3>
+            <p class="muted">أنماط أتعلمها من سلوكك الفعلي (بعد 5-7 ملاحظات). تقدر تحذف أي نمط.</p>
+            <div id="memory-list"></div>
+            <details class="more"><summary>🌟 إنجازاتي وهدف الأسبوع — عرض المزيد</summary>
+            <h3>إنجازاتي 🌟</h3>
+            <ul id="ach-list"></ul>
+            <h3>هدف الأسبوع 🎯</h3>
+            <p id="weekly-goal-text"></p>
+            </details>
+          </div>
+          <div class="card">
+            <h3>✉️ صياغة الرسائل</h3>
+            <div id="msg-box"></div>
+            <label>إلى</label><input type="text" id="msg-to" placeholder="مثال: الدكتورة المشرفة">
+            <label>نص الرسالة</label><textarea id="msg-text" placeholder="اكتبي رسالتك…"></textarea>
+            <label><input type="checkbox" id="msg-angry"> هذه مسودة غاضبة (لن تُرسل أبدًا)</label>
+            <div class="row" style="margin-top:8px"><button class="btn" id="msg-draft">حفظ المسودة</button><button class="btn ghost" id="msg-send">جاهزة للنسخ والإرسال بنفسي</button></div>
+            <p id="calm-timer" class="muted"></p>
+            <label>تذكير رد متأخر — الشخص</label><input type="text" id="msg-late-person" placeholder="مثال: سارة">
+            <label>عن إيه؟</label><input type="text" id="msg-late-about" placeholder="مثال: تحديد موعد للمذاكرة">
+            <button class="btn ghost" id="msg-late" style="margin-top:6px">أضيفي تذكير الرد</button>
+          </div>
+        </div>
+
+        <div class="section-sep" aria-hidden="true"><span>🌿</span></div>
+
+        <!-- قسم 4: حياتي -->
+        <div class="home-section" id="sec-life">
+          <div class="card">
+            <h3>🏠 حياتي اليومية</h3>
+            <label>أين وضعتِ أغراضك؟ — الغرض</label><input type="text" id="where-item" placeholder="مثال: المفاتيح">
+            <label>المكان</label><input type="text" id="where-place" placeholder="مثال: درج المدخل">
+            <div class="row" style="margin-top:8px"><button class="btn" id="where-btn">أين هي؟ 🔍</button><button class="btn ghost" id="where-save">احفظي المكان</button></div>
+            <h3 style="margin-top:14px">روتين الصباح ☀️</h3><div id="morning-list"></div>
+            <h3>روتين النوم 🌙</h3><div id="sleep-list"></div>
+            <h3>قائمة الخروج 🚪</h3><div id="leaving-list"></div>
+            <label>هدف الأسبوع</label><input type="text" id="goal-input">
+            <button class="btn" id="goal-save" style="margin-top:6px">حفظ الهدف</button>
+            <div class="row" style="margin-top:10px"><button class="btn rose" id="reset-btn">🔄 طقس إعادة الضبط (دقيقتان)</button><button class="btn ghost" id="quiet-btn">🔕 الوضع الهادئ</button></div>
+          </div>
+          <div class="grid">
+            <div class="card">
+              <h3>💰 مصروفي وميزانيتي</h3>
+              <div id="fin-box"></div>
+              <label>ميزانية الأسبوع (جنيه)</label><input type="number" id="fin-budget-val" min="0" value="500">
+              <button class="btn" id="fin-budget" style="margin-top:6px">حفظ الميزانية</button>
+              <label>اسم المصروف / الشراء</label><input type="text" id="fin-label" placeholder="مثال: أدوات مدرسية">
+              <label>المبلغ (جنيه)</label><input type="number" id="fin-amount" min="0" value="0">
+              <div class="row" style="margin-top:8px">
+                <button class="btn" id="fin-add">سجّلي مصروفًا</button>
+                <button class="btn ghost" id="fin-wait">حطيها في انتظار 24 ساعة ⏳</button>
+              </div>
+              <p class="muted">المشتريات المندفعة تنتظر 24 ساعة قبل القرار — بهدوء، من غير لوم.</p>
+            </div>
+            <div class="card">
+              <h3>🤝 دعم الأهل / المعلم</h3>
+              <div id="support-box"></div>
+              <label><input type="checkbox" id="sup-on"> تفعيل المشاركة مع داعم</label>
+              <label>اسم الداعم</label><input type="text" id="sup-name" placeholder="مثال: ماما / الأستاذ أحمد">
+              <label>الدور</label><select id="sup-role"><option value="ولي أمر">ولي أمر</option><option value="معلم">معلم</option><option value="داعم آخر">داعم آخر</option></select>
+              <button class="btn" id="sup-save" style="margin-top:8px">حفظ إعدادات المشاركة</button>
+              <button class="btn rose" id="sup-encourage" style="margin-top:8px">💛 أرسل تشجيعًا</button>
+              <p class="muted">الفئات العمرية: طفل 6-12 (ولي الأمر شريك)، مراهق 13-17 (المراهق يتحكم في المشاركة)، بالغ 18+ (لا داعم افتراضيًا).</p>
+            </div>
+            <div class="card">
+              <h3>👨‍👩‍👧 تقرير للأهل (للطفل)</h3>
+              <div id="parent-report-box"></div>
+            </div>
+            <div class="card">
+              <h3>🔒 خصوصيتي وبياناتي</h3>
+              <label>طريقة التشجيع</label>
+              <select id="motivation"><option value="words">كلمات تشجيع</option><option value="stars">نجوم ⭐</option><option value="none">بدون تشجيع</option></select>
+              <div class="row" style="margin-top:10px"><button class="btn" id="export-btn">تصدير بياناتي (JSON)</button></div>
+              <label style="margin-top:10px">استيراد بيانات (JSON)</label>
+              <input type="file" id="import-file" accept=".json">
+              <label style="margin-top:10px">مسح كل البيانات — اكتب في الخانة: أوافق على مسح كل بياناتي</label>
+              <input type="text" id="delete-confirm" placeholder="أوافق على مسح كل بياناتي">
+              <button class="btn danger" id="delete-all-btn" style="margin-top:8px">مسح كل بياناتي نهائيًا</button>
+              <p class="muted">أول دخول يبدأ فاضيًا تمامًا — بياناتك أنت بس. بيانات المثال العامة (الموسومة «مثال») تُزرع يدويًا فقط لو طلبتها.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-sep" aria-hidden="true"><span>🌿</span></div>
+
+        <!-- قسم 5: تقدّمي -->
+        <div class="home-section" id="sec-progress">
+          <div class="card">
+            <div id="progress-box"></div>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <div id="database-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الإشعارات -->
+    <section class="view" id="view-notifications">
+      <div class="card">
+        <h3>🔔 مركز الإشعارات</h3>
+        <div class="kbd-note">إشعارات داخل التطبيق + إشعارات نظام المتصفح برّه التبويب (بإذنك، وطالما المتصفح مفتوح — لو المتصفح مقفول تمامًا لا يصل إشعار، لعدم وجود خادم إرسال خارجي). ساعات الهدوء 22:00–07:00 (صامتة)، بحد أقصى 5 إشعارات مهمة في اليوم، وصامتة أثناء التركيز والوضع الهادئ. مهمة فات موعدها: المهمة مرة واحدة، والعادية مرة في اليوم.</div>
+        <div class="row" style="margin-top:10px"><button class="btn green" id="notif-perm-btn">🔔 فعّل إشعارات المتصفح</button></div>
+        <div id="notif-list" style="margin-top:10px"></div>
+      </div>
+    </section>
+
+    <!-- معلومات -->
+    <section class="view" id="view-info">
+      <div class="card"><div id="info-box"></div></div>
+    </section>
+
+    <!-- بريميوم -->
+    <section class="view" id="view-premium">
+      <div class="card">
+        <h3>⭐ بريميوم — قريبًا</h3>
+        <p>هذه مساحة محجوزة لميزات بريميوم المستقبلية. كل ميزات رفيقي الأساسية مجانية وتعمل بالكامل دون اتصال.</p>
+        <p class="muted">لا يوجد دفع أو اشتراك في هذه النسخة المستقلة.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>رفيقي أداة دعم وتنظيم، وليس تشخيصًا ولا علاجًا طبيًا.<br>
+      يعمل بالكامل على جهازك — افتح index.html أو شغّل <code>python3 -m http.server</code> في مجلد public. بدون Supabase أو مفاتيح يعمل بالكامل من localStorage، ولو ضبطتَ Supabase يزامن المهام معها.</p>
+    </footer>
+  </main>
+</div>
+
+<!-- v8 — شاشة الترحيب (المرحلة 2 من 16): بعد الفيلم، قبل أي شيء — والمستخدم يسجّل اسمه وفئته هنا -->
+<div class="modal" id="welcome-screen" style="display:none">
+  <div class="modal-card">
+    <img src="assets/dashboard.webp" alt="رفيقي" style="width:100%;max-width:280px;border-radius:16px">
+    <h2>أهلاً بك في رفيقي 💜</h2>
+    <p>رفيقي رفيقك الهادي لتنظيم يومك وحياتك — خصوصًا لو التشتت بيصعّب عليك البدء والمتابعة. كل حاجة هنا بتشتغل بتنسيق واحد: خطوة صغيرة واحدة في كل مرة، من غير لوم ومن غير زحمة. رفيقي أداة دعم وتنظيم — مش تشخيص ولا علاج.</p>
+    <ul style="text-align:right;line-height:2.1;list-style:none;padding:0">
+      <li>🧭 يمشي معاك خطوة بخطوة على حسب حالتك وطاقتك واحتياجك</li>
+      <li>💬 أو تتكلم معاه مباشرة في المحادثة</li>
+      <li>🔒 بياناتك بتاعتك انت بس — كل شخص بيشوف بياناته هو بس</li>
+    </ul>
+    <label style="text-align:right">اسمك</label>
+    <input type="text" id="wel-name" placeholder="اكتبي اسمك">
+    <label style="text-align:right">مين بيستخدم رفيقي؟</label>
+    <div class="row" style="justify-content:center">
+      <button class="btn ghost wel-band" data-wel-band="child">👦 طفل 6-12</button>
+      <button class="btn ghost wel-band" data-wel-band="teen">👧 مراهق 13-17</button>
+      <button class="btn wel-band selected" data-wel-band="adult">🧑 بالغ 18+</button>
+    </div>
+    <button class="btn green" id="wel-start" style="width:100%;margin-top:16px;padding:14px;font-size:18px">🚀 ابدأ رحلتك</button>
+    <p class="muted">بياناتك محفوظة على جهازك فقط — ولا حد يشوفها غيرك.</p>
+  </div>
+</div>
+
+<!-- v8 — شاشة اختيار طريقة الاستخدام (المرحلة 3 من 16): طريقتان بس -->
+<div class="modal" id="mode-screen" style="display:none">
+  <div class="modal-card" style="text-align:right">
+    <h2 style="text-align:center">تحبي تستخدمي رفيقي إزاي؟ 🌿</h2>
+    <p style="text-align:center">اختاري طريقة واحدة — وتقدري تغيّريها في أي وقت من لوحة التحكم.</p>
+    <button class="btn" id="mode-step" style="display:block;width:100%;margin:8px 0;padding:14px;text-align:right">🧭 امشِ معايا خطوة بخطوة<br><span style="font-weight:400;font-size:13px">رفيقي يسألك عن حالتك وطاقتك واحتياجك، ويحلّل إجاباتك ويختار لك المساعد المناسب، ويمشي معاكي خطوة صغيرة ورا خطوة.</span></button>
+    <button class="btn green" id="mode-chat" style="display:block;width:100%;margin:8px 0;padding:14px;text-align:right">💬 تحدث مع رفيقي مباشرة<br><span style="font-weight:400;font-size:13px">روحي للوحة التحكم واختاري واحدة من طرق المساعدة الأربع (مش عارف أبدأ / أنقذ يومي / تفريغ سريع / قاطعني شيء) — والمحادثة هتتفتح لك على طول.</span></button>
+  </div>
+</div>
+
+<script src="js/store.js"></script>
+<script src="js/agent.js"></script>
+<script src="js/tasks.js"></script>
+<script src="js/tracking.js"></script>
+<script src="js/braindump.js"></script>
+<script src="js/calendar.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/focus.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/film.js"></script>
+<script src="js/steps.js"></script>
+<script src="js/calm.js"></script>
+<script src="js/guardian.js"></script>
+<script src="js/finance.js"></script>
+<script src="js/messaging.js"></script>
+<script src="js/dailylife.js"></script>
+<script src="js/supporter.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/registry.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
